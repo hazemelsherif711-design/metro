@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار التوظيف - Metro دمنهور</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #cc1111;
+    --red-dark: #990000;
+    --black: #111111;
+    --gold: #c9933a;
+    --cream: #fafafa;
+    --gray: #666;
+    --light: #f5f5f5;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    min-height: 100vh;
+  }
+
+  /* LOGO */
+  .logo-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+  }
+  .logo-box span {
+    color: #111;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-family: 'Cairo', sans-serif;
+    text-transform: uppercase;
+  }
+
+  header {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem 1.8rem;
+    position: relative;
+  }
+  header .subtitle {
+    margin-top: 0.7rem;
+    color: #aaa;
+    font-size: 0.9rem;
+  }
+  header .store-name {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 0.3rem;
+  }
+
+  .progress-wrap {
+    background: white;
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 3px solid var(--red);
+  }
+  .progress-label { font-size: 0.85rem; color: var(--gray); white-space: nowrap; font-weight: 700; }
+  .progress-bar-bg {
+    flex: 1; height: 8px;
+    background: #eee;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red-dark), var(--red));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .quiz-container {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1rem 4rem;
+  }
+
+  /* Name form */
+  .name-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--red);
+  }
+  .name-card label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+  .name-card input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    outline: none;
+    margin-bottom: 0.8rem;
+  }
+  .name-card input:last-child { margin-bottom: 0; }
+  .name-card input:focus { border-color: var(--red); }
+
+  .question-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+    border-right: 5px solid #eee;
+    transition: border-color 0.3s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .question-card:hover { border-color: var(--red); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-number {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.7rem;
+    border-radius: 99px;
+    margin-bottom: 0.5rem;
+  }
+  .q-category {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #444;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.7rem;
+    border-radius: 99px;
+    margin-bottom: 0.5rem;
+    margin-right: 0.3rem;
+  }
+  .q-text {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 1.1rem;
+  }
+  .options { display: flex; flex-direction: column; gap: 0.55rem; }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e8e8e8;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .option:hover { border-color: var(--red); background: #fff5f5; }
+  .option input[type="radio"] { accent-color: var(--red); margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px; }
+  .option.selected { border-color: var(--red); background: #fff0f0; font-weight: 600; }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto 0;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(180,0,0,0.3);
+    transition: all 0.2s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(180,0,0,0.4); }
+
+  /* Thank you screen */
+  #thankYou {
+    display: none;
+    max-width: 500px;
+    margin: 4rem auto;
+    padding: 0 1rem;
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+  }
+  .thankyou-card {
+    background: white;
+    border-radius: 18px;
+    padding: 3rem 2rem;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+  }
+  .thankyou-card .check { font-size: 4rem; margin-bottom: 1rem; }
+  .thankyou-card h2 { font-size: 1.5rem; font-weight: 900; color: var(--black); }
+  .thankyou-card p { color: var(--gray); margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.7; }
+  .thankyou-card .metro-tag {
+    margin-top: 1.5rem;
+    display: inline-block;
+  }
+
+  /* Admin Panel */
+  #adminPanel {
+    display: none;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem 4rem;
+    animation: fadeUp 0.5s ease;
+  }
+  .admin-header {
+    background: var(--black);
+    color: white;
+    padding: 1.2rem 1.5rem;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .admin-header h2 { font-size: 1rem; font-weight: 700; }
+  .admin-header .logo-sm { font-size: 0.85rem; background: var(--red); padding: 0.2rem 0.6rem; border-radius: 4px; color: #111; font-weight: 900; letter-spacing: 2px; }
+
+  .results-table-wrap {
+    background: white;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .results-table th {
+    background: #f5f5f5;
+    padding: 0.8rem 1rem;
+    text-align: right;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 2px solid #eee;
+  }
+  .results-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+  }
+  .results-table tr:hover td { background: #fafafa; }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .badge.excellent { background: #e8f5e9; color: #2e7d32; }
+  .badge.good { background: #fff8e1; color: #e65100; }
+  .badge.weak { background: #fce4ec; color: #b71c1c; }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--gray);
+  }
+  .empty-state .icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .admin-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .btn-clear { background: #fce4ec; color: #b71c1c; }
+  .btn-clear:hover { background: #b71c1c; color: white; }
+  .btn-back { background: #f0f0f0; color: #333; }
+  .btn-back:hover { background: #333; color: white; }
+
+  /* Admin login */
+  #adminLogin {
+    display: none;
+    max-width: 380px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    animation: fadeUp 0.4s ease;
+  }
+  .login-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .login-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.2rem; }
+  .login-card input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    outline: none;
+    text-align: center;
+    letter-spacing: 4px;
+  }
+  .login-card input:focus { border-color: var(--red); }
+  .login-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .login-error { color: var(--red); font-size: 0.85rem; margin-top: 0.5rem; display: none; }
+
+  .admin-link {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: #bbb;
+  }
+  .admin-link a { color: #999; text-decoration: none; }
+  .admin-link a:hover { color: var(--red); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-box"><span>metro</span></div>
+  <div class="store-name">محل ملابس Metro — دمنهور</div>
+  <div class="subtitle">اختبار التوظيف لوظيفة موظفة مبيعات</div>
+</header>
+
+<div class="progress-wrap" id="progressWrap">
+  <span class="progress-label" id="progressLabel">0 / 12</span>
+  <div class="progress-bar-bg"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<!-- Quiz -->
+<div class="quiz-container" id="quizContainer"></div>
+
+<!-- Thank You -->
+<div id="thankYou">
+  <div class="thankyou-card">
+    <div class="check">✅</div>
+    <h2>شكراً على تقديمك!</h2>
+    <p>خطوة أخيرة — اضغطي الزرار الأخضر عشان تبعتي نتيجتك لـ Metro دمنهور على واتساب 👇</p>
+    <a id="waBtn" href="#" target="_blank" style="display:inline-block;margin-top:1.2rem;padding:0.9rem 2rem;background:#25d366;color:white;font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;border-radius:12px;text-decoration:none;box-shadow:0 4px 15px rgba(37,211,102,0.4);">
+      📲 إبعت نتيجتك على واتساب
+    </a>
+    <div class="metro-tag" style="margin-top:1.5rem"><div class="logo-box"><span>metro</span></div></div>
+  </div>
+</div>
+
+<!-- Admin Login -->
+<div id="adminLogin">
+  <div class="login-card">
+    <div class="logo-box" style="margin-bottom:1rem"><span>metro</span></div>
+    <h3>🔐 لوحة تحكم المدير</h3>
+    <input type="password" id="adminPass" placeholder="••••" onkeydown="if(event.key==='Enter')checkPass()">
+    <button class="login-btn" onclick="checkPass()">دخول</button>
+    <div class="login-error" id="loginError">❌ كلمة المرور غلط</div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div id="adminPanel">
+  <div class="admin-header">
+    <h2>📊 نتائج المتقدمات</h2>
+    <span class="logo-sm">metro</span>
+  </div>
+  <div class="results-table-wrap">
+    <div style="padding:1rem 1.5rem;background:#fafafa;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+      <span id="totalCount" style="font-size:0.85rem;color:var(--gray);font-weight:600;"></span>
+      <div class="admin-actions" style="margin:0">
+        <button class="btn-sm btn-back" onclick="goBack()">← رجوع</button>
+        <button class="btn-sm btn-clear" onclick="clearResults()">🗑️ مسح الكل</button>
+      </div>
+    </div>
+    <div id="resultsBody"></div>
+  </div>
+  <div class="admin-link"><a href="#" onclick="goBack()">← رجوع للاختبار</a></div>
+</div>
+
+<div class="admin-link" id="adminLinkBottom">
+  <a href="#" onclick="showAdminLogin()">⚙️ دخول المدير</a>
+</div>
+
+<script>
+const ADMIN_PASS = '1234'; // غير كلمة السر هنا
+
+const questions = [
+  { category: "التعامل مع الزبائن", text: "دخلت زبونة المحل وبتقول 'بس بتفرج' — إيه أول حاجة بتعمليها؟", options: ["ترحيب بها وتتركيها تتجول بحرية مع إبداء الاستعداد للمساعدة","تتجاهليها وتكملي شغلك","تمشي معاها من أول لحطة وتعرضي عليها كل حاجة","تسأليها عن الميزانية فورًا"], correct: 0 },
+  { category: "مهارة البيع", text: "زبونة جربت فستان وحلو عليها بس مترددة بسبب السعر — إيه ردك؟", options: ["تقوليلها 'السعر مش هيتغير' وتسيبيها","تبرزي قيمة القطعة وجودتها وأنها هتلبسها في مناسبات كتير","توافقيها وتقوليلها 'صح تفكري كويس'","تعرضي عليها قطعة أرخص فورًا"], correct: 1 },
+  { category: "الأمانة", text: "زبونة دفعت 500 جنيه والمفروض ترجعيلها 100 — إيه بتعمليها؟", options: ["ترجعيلها الـ 100 بالظبط وتوثقي العملية","لو هي مش واخدة بالها تسيبي الفلوس","تسأليها هي دفعت كام؟","تاخدي الفلوس وتقوليها دي بقشيش"], correct: 0 },
+  { category: "التعامل مع الزبائن", text: "زبونة بتشتكي من قطعة اشترتها وعايزة استرداد — إيه موقفك؟", options: ["ترفضي بحزم وتقوليها البضاعة المباعة لا ترد","تسمعيها باهتمام وترجعيها للمسؤول لاتخاذ القرار المناسب","تجادليها وتثبتي إنها غلطانة","تعطيها استرداد فوري بدون أي كلام مع المدير"], correct: 1 },
+  { category: "الموضة والمنتج", text: "زبونة سألتك عن الفرق بين قماشين — إيه أحسن رد؟", options: ["تقوليها 'مش عارفة' وتسيبيها","تقوليها الاثنين كويسين","تشرحيلها الفرق بشكل بسيط وتقترحي الأنسب لاحتياجها","تقوليها تاخد الأغلى لأنه الأحسن دايمًا"], correct: 2 },
+  { category: "المظهر والاحترافية", text: "إيه اللي بتعتبريه أهم في مظهرك وأنتي شغالة في محل ملابس؟", options: ["اللبس الأنيق والنظيف اللي بيعكس روح المحل","لبس أغلى الماركات عشان تثير إعجاب الزبائن","المظهر مش مهم، المهم الكلام الكويس","لبس اللي يريحك أنتي حتى لو مش أنيق"], correct: 0 },
+  { category: "مهارة البيع", text: "زبونة اشترت فستان — إيه اللي بتعمليه بعد إتمام البيع؟", options: ["تسلميها الشنطة وتودعيها بسرعة","تشكريها وتقترحي إكسسوار أو قطعة تتناسب معاه وتدعوها ترجع تاني","تسأليها تعمل ريفيو على السوشيال ميديا فورًا","تبدئي تتكلمي مع زبونة تانية فورًا"], correct: 1 },
+  { category: "المسؤولية", text: "لاحظتي إن فيه قطعة في المحل فيها عيب — إيه بتعمليها؟", options: ["تسيبيها في الرف وتستني حد يشوفها","تتخلصي منها بعيد عن المسؤول","تبلغي المسؤول فورًا وتزيلي القطعة من العرض","تبيعيها بسعر أقل من غير ما تقولي بالعيب"], correct: 2 },
+  { category: "التعامل مع الضغط", text: "في يوم مزدحم جدًا وزبائن كتير في نفس الوقت — إيه أحسن طريقة؟", options: ["تركزي على زبونة وتتجاهلي الباقين","تترزقي وتستقبلي الزبائن بترحيب وتعرفيهم إنك هتجيلهم بالترتيب","تطلبي من الزبائن يستنوا بره المحل","تعصبي وتبيني إنك ضايقة"], correct: 1 },
+  { category: "قبول النقد", text: "لو مديرك وضحلك إنك غلطتي في تصرف مع زبونة — إيه ردك؟", options: ["تتضايقي وتدافعي عن نفسك بشدة","تسمعي، تقبلي الملاحظة بروح رياضية وتتعلمي منها","تقوليه الزبونة هي اللي كانت غلط","تسكتي وتعمل نفسك مش سامعة"], correct: 1 },
+  { category: "الالتزام", text: "عندك موعد شخصي مهم وفجأة المحل محتاجك ساعة إضافية — إيه بتعمليها؟", options: ["ترفضي بشكل قاطع وتمشي","توافقي بدون ما تقولي لحد","تتكلمي مع المسؤول وتشرحي الموقف وتوصلوا لحل مناسب","تتظاهري بالمرض عشان تمشي"], correct: 2 },
+  { category: "الشغف بالعمل", text: "إيه اللي بيخليكي تحسي إنك نجحتي في يوم شغل؟", options: ["لما تبيعي أكبر قدر من البضاعة بأي طريقة","لما الزبونة تطلع سعيدة وراضية وتقول هترجع تاني","لما يمر اليوم بسرعة","لما المدير ميعترضش على أي حاجة"], correct: 1 }
+];
+
+let userAnswers = new Array(questions.length).fill(null);
+let candidateName = '';
+let candidatePhone = '';
+
+// Storage helpers
+async function getResults() {
+  try {
+    const r = await window.storage.get('metro_results');
+    return r ? JSON.parse(r.value) : [];
+  } catch(e) { return []; }
+}
+async function saveResult(entry) {
+  try {
+    const list = await getResults();
+    list.push(entry);
+    await window.storage.set('metro_results', JSON.stringify(list));
+  } catch(e) {}
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+
+  // Name field
+  const nameCard = document.createElement('div');
+  nameCard.className = 'name-card';
+  nameCard.innerHTML = `
+    <label>👤 اسمك الكامل (مطلوب)</label>
+    <input type="text" id="candidateName" placeholder="اكتبي اسمك هنا..." oninput="candidateName=this.value.trim()">
+    <label style="margin-top:0.5rem;display:block">📱 رقم تليفونك (مطلوب)</label>
+    <input type="tel" id="candidatePhone" placeholder="01xxxxxxxxx" oninput="candidatePhone=this.value.trim()">
+  `;
+  container.appendChild(nameCard);
+
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.style.animationDelay = (i * 0.04) + 's';
+    card.innerHTML = `
+      <span class="q-number">سؤال ${i + 1}</span>
+      <span class="q-category">${q.category}</span>
+      <div class="q-text">${q.text}</div>
+      <div class="options">
+        ${q.options.map((opt, j) => `
+          <label class="option" id="opt-${i}-${j}">
+            <input type="radio" name="q${i}" value="${j}" onchange="selectAnswer(${i},${j})">
+            ${opt}
+          </label>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  const btn = document.createElement('button');
+  btn.className = 'submit-btn';
+  btn.textContent = '✅ إرسال الاختبار';
+  btn.onclick = submitQuiz;
+  container.appendChild(btn);
+}
+
+function updateName(val) { candidateName = val.trim(); }
+
+function selectAnswer(qi, oi) {
+  userAnswers[qi] = oi;
+  questions[qi].options.forEach((_, j) => {
+    document.getElementById(`opt-${qi}-${j}`).classList.toggle('selected', j === oi);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progressBar').style.width = (answered / questions.length * 100) + '%';
+  document.getElementById('progressLabel').textContent = `${answered} / ${questions.length}`;
+}
+
+async function submitQuiz() {
+  if (!candidateName) { alert('⚠️ من فضلك اكتبي اسمك أولاً!'); return; }
+  if (!candidatePhone) { alert('⚠️ من فضلك اكتبي رقم تليفونك!'); return; }
+  const unanswered = userAnswers.filter(a => a === null).length;
+  if (unanswered > 0) { alert(`⚠️ فيه ${unanswered} سؤال لسه مجاوبتيش عليه!`); return; }
+
+  let score = 0;
+  questions.forEach((q, i) => { if (userAnswers[i] === q.correct) score++; });
+
+  const entry = {
+    name: candidateName,
+    phone: candidatePhone,
+    score,
+    total: questions.length,
+    date: new Date().toLocaleString('ar-EG'),
+    answers: [...userAnswers]
+  };
+  await saveResult(entry);
+
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('adminLinkBottom').style.display = 'none';
+
+  const msg = `✅ نتيجة اختبار Metro دمنهور\n👤 الاسم: ${candidateName}\n📱 التليفون: ${candidatePhone}\n🎯 النتيجة: ${score} من ${questions.length}`;
+  document.getElementById('waBtn').href = 'https://wa.me/2001095771144?text=' + encodeURIComponent(msg);
+
+  document.getElementById('thankYou').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Admin
+function showAdminLogin() {
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('progressWrap').style.display = 'none';
+  document.getElementById('adminLinkBottom').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function checkPass() {
+  const val = document.getElementById('adminPass').value;
+  if (val === ADMIN_PASS) {
+    document.getElementById('adminLogin').style.display = 'none';
+    showAdminPanel();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+async function showAdminPanel() {
+  document.getElementById('adminPanel').style.display = 'block';
+  const results = await getResults();
+  document.getElementById('totalCount').textContent = `إجمالي المتقدمات: ${results.length}`;
+  const body = document.getElementById('resultsBody');
+
+  if (results.length === 0) {
+    body.innerHTML = `<div class="empty-state"><div class="icon">📋</div><p>لا توجد نتائج بعد</p></div>`;
+    return;
+  }
+
+  const sorted = [...results].reverse();
+  let html = `<table class="results-table">
+    <thead><tr>
+      <th>#</th><th>الاسم</th><th>التليفون</th><th>النتيجة</th><th>التقييم</th><th>التاريخ</th>
+    </tr></thead><tbody>`;
+
+  sorted.forEach((r, i) => {
+    const pct = Math.round(r.score / r.total * 100);
+    let badgeClass, badgeText;
+    if (r.score >= 10) { badgeClass = 'excellent'; badgeText = '🌟 ممتازة'; }
+    else if (r.score >= 7) { badgeClass = 'good'; badgeText = '👍 جيدة'; }
+    else { badgeClass = 'weak'; badgeText = '⚠️ ضعيفة'; }
+
+    html += `<tr>
+      <td style="color:var(--gray);font-size:0.85rem">${sorted.length - i}</td>
+      <td><strong>${r.name}</strong></td>
+      <td><a href="tel:${r.phone||''}" style="color:var(--red);text-decoration:none;font-weight:600">${r.phone||'—'}</a></td>
+      <td><strong style="color:var(--red)">${r.score}</strong> / ${r.total} <span style="color:var(--gray);font-size:0.8rem">(${pct}%)</span></td>
+      <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+      <td style="font-size:0.82rem;color:var(--gray)">${r.date}</td>
+    </tr>`;
+  });
+
+  html += '</tbody></table>';
+  body.innerHTML = html;
+}
+
+async function clearResults() {
+  if (!confirm('هتمسح كل النتائج؟ مش هترجع!')) return;
+  try {
+    await window.storage.delete('metro_results');
+    showAdminPanel();
+  } catch(e) {}
+}
+
+function goBack() {
+  document.getElementById('adminPanel').style.display = 'none';
+  document.getElementById('adminLogin').style.display = 'none';
+  document.getElementById('quizContainer').style.display = 'block';
+  document.getElementById('progressWrap').style.display = 'flex';
+  document.getElementById('adminLinkBottom').style.display = 'block';
+}
+
+renderQuiz();
+updateProgress();
+</script>
+</body>
+</html>
